@@ -7,61 +7,74 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;700;900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
-    <title>Amigo Secreto</title>
+    <title>Sistema de Inventario</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
-    <main class="main-content">
-        <header class="header-banner">
-            <div class = "img" >
-                <img class = "logo" src="assets/imagen.svg" alt="Imagen representativa de amigo secreto">
+    <!-- Navigation Header -->
+    <nav id="navbar" class="navbar" style="display: none;">
+        <div class="nav-brand">
+            <i class="bi bi-boxes"></i>
+            <span>Inventario</span>
+        </div>
+        <div class="nav-menu">
+            <a href="#/dashboard" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <div class="nav-dropdown">
+                <a href="#" class="nav-link dropdown-toggle"><i class="bi bi-box-seam"></i> Productos</a>
+                <div class="dropdown-content">
+                    <a href="#/productos">Lista de Productos</a>
+                    <a href="#/productos/nuevo">Nuevo Producto</a>
+                    <a href="#/categorias">Categorías</a>
+                    <a href="#/marcas">Marcas</a>
+                </div>
             </div>
-            <div class="name-game">
-                <h1 class="main-title">Alura Lat<strong>Am </strong> </h1>
-                <h1 class="main-title-secreto">igo Secreto</h1>
+            <div class="nav-dropdown">
+                <a href="#" class="nav-link dropdown-toggle"><i class="bi bi-archive"></i> Inventario</a>
+                <div class="dropdown-content">
+                    <a href="#/inventario">Existencias</a>
+                    <a href="#/inventario/movimientos">Movimientos</a>
+                    <a href="#/inventario/lotes">Lotes</a>
+                    <a href="#/inventario/alertas">Alertas</a>
+                </div>
             </div>
-            
-        </header>  
-        
-        <section class="input-section">  
-            
-            <div class="input-usuario">
-                <input type="text" id="usuario" class="inputUsuario" placeholder="Nombre">
-                <button class="buttonUsuario" onclick="usuario()">
-                    <i class="bi bi-send"></i>
-                </button>
+            <div class="nav-dropdown">
+                <a href="#" class="nav-link dropdown-toggle"><i class="bi bi-truck"></i> Proveedores</a>
+                <div class="dropdown-content">
+                    <a href="#/proveedores">Lista Proveedores</a>
+                    <a href="#/ordenes-compra">Órdenes de Compra</a>
+                    <a href="#/facturas">Facturas</a>
+                </div>
             </div>
-            <p id="mensaje" class="mensaje">Nota: Agregue el nombre del jugador en turno</p>
-            <h2 class="section-title">Inserte los participantes</h2>
-            <div class="input-wrapper">
-                <input type="text" id="amigo" class="input-name" placeholder="Escribe un nombre">
-                <button class="buttonUsuario" onclick="agregarAmigo()">
-                    <i class="bi bi-patch-plus"></i>
-                    <!-- <img class="icon-add" src="assets/add.png" alt="Ícono para agregar"> -->
-                </button>
+            <div class="nav-dropdown">
+                <a href="#" class="nav-link dropdown-toggle"><i class="bi bi-cart"></i> Ventas</a>
+                <div class="dropdown-content">
+                    <a href="#/ventas">Lista de Ventas</a>
+                    <a href="#/ventas/nueva">Nueva Venta</a>
+                    <a href="#/pedidos">Pedidos</a>
+                    <a href="#/descuentos">Descuentos</a>
+                    <a href="#/impuestos">Impuestos</a>
+                </div>
             </div>
-            <div class="container-count" id="container-count" onclick="mostrarLista()">
-                <h2 id="count" class="count"></h2>
+        </div>
+        <div class="nav-user">
+            <div class="nav-dropdown">
+                <a href="#" class="nav-link"><i class="bi bi-person-circle"></i> Usuario</a>
+                <div class="dropdown-content">
+                    <a href="#/profile">Mi Perfil</a>
+                    <a href="#/usuarios" id="admin-link" style="display: none;">Gestión Usuarios</a>
+                    <a href="#" onclick="logout()">Cerrar Sesión</a>
+                </div>
             </div>
-            <ul id="listaAmigos" class="name-list" aria-labelledby="listaAmigos" role="list"></ul>
-            <ul id="resultado" class="result-list" aria-live="polite"></ul>
+        </div>
+    </nav>
 
-            <div class="button-container">
-                <button class="button-draw" onclick="sortearAmigo()" aria-label="Sortear amigo secreto">
-                    <i class="bi bi-shuffle"></i>
-                    <!-- <img class="icon" src="assets/randomize.png" alt="Ícono para sortear"> -->
-                    Sortear amigo
-                </button>
-                <button class="button-draw" onclick="reiniciar()" aria-label="Sortear amigo secreto">
-                    <i class="bi bi-arrow-repeat"></i>
-                    <!-- <img class="icon" src="assets/randomize.png" alt="Ícono para sortear"> -->
-                    Reiniciar
-                </button>
-            </div>
-        </section>
+    <!-- Main Content Container -->
+    <main id="app" class="main-content">
+        <!-- Content will be loaded here by the router -->
     </main>
 
-    <script src="app.js" defer></script>
+    <script src="router.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
